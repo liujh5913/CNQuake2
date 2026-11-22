@@ -1,4 +1,4 @@
-const version = "v2.0.260829 SP4";
+const version = "v2.0.261122";
 
 // 时间同步相关变量
 let nowCNtimeStamp = {
@@ -682,7 +682,7 @@ async function getAllData() {
         // 中国地震台网 地震信息列表
         if (json.type == "cenc_eqlist") {
             // 使用 md5 校验码判断列表是否有更新
-            const newMd5 = json.md5 || json.No1?.md5 || json.No1?.time;
+            const newMd5 = json.No1.ReportTime;
             if (newMd5 && newMd5 !== cencmd51) {
                 cencmd51 = newMd5;
                 const list = [];
